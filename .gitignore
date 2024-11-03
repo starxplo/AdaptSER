@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data & models
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.h5
+*.lmdb
+*.lmdb-lock
+
+# Logs
+logs/
+runs/
+wandb/
+*.log
+*.tfevents.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets
+configs/local*.yaml
