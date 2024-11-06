@@ -1,0 +1,43 @@
+model:
+  wavlm_model: "microsoft/wavlm-large"
+  wavlm_layer: 12          # which WavLM layer to use (0-indexed, last = 24)
+  freeze_wavlm: false
+  d_model: 512
+  nhead: 8
+  num_layers: 6
+  dim_feedforward: 2048
+  dropout: 0.1
+  # boundary predictor
+  boundary_hidden: 128
+  boundary_kernel_size: 7
+  boundary_threshold: 0.5
+  min_segment_len: 8       # frames (20ms each)
+  max_segments: 32
+  # adversarial speaker disentanglement
+  adv_loss_weight: 0.1
+  grl_alpha: 1.0           # gradient reversal scale
+
+training:
+  seed: 42
+  lr: 1e-4
+  wavlm_lr: 5e-6
+  weight_decay: 1e-4
+  batch_size: 16
+  max_epochs: 60
+  patience: 10             # early stopping
+  warmup_steps: 500
+  clip_grad_norm: 1.0
+  boundary_loss_weight: 0.3
+  # LR schedule
+  scheduler: cosine
+  min_lr: 1e-6
+
+data:
+  sample_rate: 16000
+  max_audio_len: 10.0      # seconds — clips longer than this are trimmed
+  feature_cache_dir: data/cache
+
+logging:
+  use_wandb: false
+  project: AdaptSER
+  log_interval: 20
