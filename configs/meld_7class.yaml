@@ -1,0 +1,16 @@
+defaults:
+  - base
+
+dataset:
+  name: meld
+  data_dir: data/meld
+  emotions: [neutral, surprise, fear, sadness, joy, disgust, anger]
+  num_classes: 7
+  cv_mode: fixed_split
+
+training:
+  batch_size: 24
+  max_epochs: 50
+  lr: 8e-5
+  wavlm_lr: 3e-6
+  boundary_loss_weight: 0.25

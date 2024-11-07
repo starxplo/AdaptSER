@@ -1,0 +1,17 @@
+defaults:
+  - base
+
+dataset:
+  name: iemocap
+  data_dir: data/iemocap
+  emotions: [angry, happy, sad, neutral]
+  num_classes: 4
+  # leave-one-session-out cross validation
+  cv_mode: loso
+  num_sessions: 5
+
+training:
+  batch_size: 16
+  max_epochs: 60
+  lr: 1e-4
+  wavlm_lr: 5e-6
