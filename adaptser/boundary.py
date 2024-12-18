@@ -176,3 +176,34 @@ class SoftSegmentPooling(nn.Module):
                 mask[b, i] = True
 
         return padded, mask
+
+
+def suppress_short_segments(boundary_probs: torch.Tensor, min_frames: int = 5) -> torch.Tensor:
+    """
+    Post-processing: suppress boundary predictions that would create
+    segments shorter than min_frames.
+    
+    Uses a simple non-maximum suppression approach.
+    """
+    B, T = boundary_probs.shape
+    result = boundary_probs.clone()
+    
+    for b in range(B):
+        probs = boundary_probs[b]
+        # Find local maxima
+        peaks = (probs[1:-1] > probs[:-2]) & (probs[1:-1] > probs[2:])
+        peak_idx = peaks.nonzero(as_tuple=True)[0] + 1
+        
+        # Remove peaks that are too close together
+        if len(peak_idx) > 1:
+            keep = [peak_idx[0].item()]
+            for idx in peak_idx[1:]:
+                if idx.item() - keep[-1] >= min_frames:
+                    keep.append(idx.item())
+            # Zero out non-kept peaks
+            mask = torch.zeros(T, device=boundary_probs.device)
+            for k in keep:
+                mask[k] = 1.0
+            result[b] = result[b] * mask
+    
+    return result
