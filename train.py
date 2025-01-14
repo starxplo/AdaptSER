@@ -156,6 +156,8 @@ def main():
         {"params": head_params, "lr": config.training.lr},
     ], weight_decay=config.training.weight_decay)
 
+    # Note: using CosineAnnealingLR; linear warmup handled via param group lr scaling
+    # TODO: switch to get_cosine_schedule_with_warmup from transformers for cleaner warmup
     scheduler = CosineAnnealingLR(
         optimizer,
         T_max=config.training.max_epochs,
