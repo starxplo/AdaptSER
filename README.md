@@ -114,7 +114,7 @@ training:
 
 ## Pretrained Models
 
-Coming soon. Email me if you need them for comparison ASAP.
+Will upload after paper decision. If you need them urgently for comparison, open an issue.
 
 ## Citation
 
