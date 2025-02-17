@@ -94,7 +94,8 @@ class AdaptSERModel(nn.Module):
             output_hidden_states=True,
         )
         # Use a specific layer's output
-        layer_idx = self.config.model.wavlm_layer
+        # clamp in case config has an out-of-range value
+        layer_idx = min(self.config.model.wavlm_layer, len(out.hidden_states) - 1)
         hidden = out.hidden_states[layer_idx]  # (B, T_frames, wavlm_dim)
 
         # Project + normalize

@@ -1,6 +1,6 @@
 model:
   wavlm_model: "microsoft/wavlm-large"
-  wavlm_layer: 12          # which WavLM layer to use (0-indexed, last = 24)
+  wavlm_layer: 12          # which WavLM layer to use (0-indexed); 12 works well for emotion
   freeze_wavlm: false
   d_model: 512
   nhead: 8
