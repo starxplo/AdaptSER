@@ -59,7 +59,7 @@ class IEMOCAPDataset(Dataset):
         ]
 
         lmdb_path = os.path.join(data_dir, "features.lmdb")
-        self.env = lmdb.open(lmdb_path, readonly=True, lock=False, readahead=False)
+        self.env = lmdb.open(lmdb_path, readonly=True, lock=False, readahead=False, meminit=False)
 
         # Build speaker ID mapping
         speakers = sorted(set(m["speaker"] for m in self.meta))
@@ -124,7 +124,7 @@ class MELDDataset(Dataset):
             self.meta = json.load(f)
 
         lmdb_path = os.path.join(data_dir, "features.lmdb")
-        self.env = lmdb.open(lmdb_path, readonly=True, lock=False, readahead=False)
+        self.env = lmdb.open(lmdb_path, readonly=True, lock=False, readahead=False, meminit=False)
 
         speakers = sorted(set(m.get("speaker", "UNK") for m in self.meta))
         self.spk2id = {s: i for i, s in enumerate(speakers)}
