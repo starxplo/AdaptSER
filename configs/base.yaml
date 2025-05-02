@@ -24,7 +24,7 @@ training:
   weight_decay: 1e-4
   batch_size: 16
   max_epochs: 60
-  patience: 10             # early stopping
+  patience: 12             # early stopping; bumped from 10
   warmup_steps: 500
   clip_grad_norm: 1.0
   boundary_loss_weight: 0.3
