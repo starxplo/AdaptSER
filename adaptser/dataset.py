@@ -77,7 +77,7 @@ class IEMOCAPDataset(Dataset):
         wav, sr = pickle.loads(raw)
 
         # Trim or pad
-        wav = torch.tensor(wav, dtype=torch.float32)
+        wav = torch.tensor(wav, dtype=torch.float32).squeeze()
         if wav.shape[0] > self.max_len:
             # Random crop during training, center crop during eval
             if self.split == "train":
