@@ -2,6 +2,8 @@
 
 > Adaptive segment-level speech emotion recognition with learnable boundary detection
 
+**Update (Sep 2025)**: Paper accepted at ICASSP 2025. Camera-ready coming soon.
+
 Most SER models slice audio into fixed-length windows and hope for the best. AdaptSER learns where emotionally meaningful boundaries actually are — letting the model focus on the parts that matter.
 
 Built on WavLM-Large representations, this repo implements the adaptive segmentation + speaker-adversarial training described in my ICASSP submission. The core idea: use a lightweight boundary predictor (trained jointly) to dynamically split utterances, then apply a Transformer over the resulting variable-length segments.
