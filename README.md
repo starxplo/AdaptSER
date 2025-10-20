@@ -117,7 +117,7 @@ training:
 
 ## Pretrained Models
 
-Will upload after paper decision. If you need them urgently for comparison, open an issue.
+Checkpoints for IEMOCAP session 1-5 are available on HuggingFace: [starxplo/AdaptSER-IEMOCAP](https://huggingface.co/starxplo/AdaptSER-IEMOCAP) (coming soon).
 
 ## Citation
 
