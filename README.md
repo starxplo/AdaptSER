@@ -126,8 +126,9 @@ If this is useful for your work:
 @inproceedings{chen2025adaptser,
   title={AdaptSER: Adaptive Segment-Level Speech Emotion Recognition with Learnable Boundary Detection},
   author={Chen, Wei},
-  booktitle={ICASSP},
-  year={2025}
+  booktitle={ICASSP 2025},
+  year={2025},
+  pages={1--5}
 }
 ```
 
