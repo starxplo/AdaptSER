@@ -8,4 +8,4 @@ librosa>=0.10.0
 lmdb>=1.4.0
 pyyaml>=6.0
 tqdm>=4.65.0
-wandb
+wandb>=0.16.0
